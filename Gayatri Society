@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gayatri Society News</title>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e2e8f0; /* Lighter, subtle background */
+        }
+        /* For responsive video embeds and map */
+        .media-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 0.75rem; /* rounded-xl */
+        }
+        .media-container iframe,
+        .media-container object,
+        .media-container embed {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        /* Custom scroll-snap for smooth navigation to sections */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-blue-800 to-blue-900 text-white p-6 shadow-xl rounded-b-xl">
+        <div class="container mx-auto flex flex-col md:flex-row items-center justify-between">
+            <h1 class="text-4xl font-extrabold mb-3 md:mb-0 tracking-wide">Gayatri Society</h1>
+            <nav>
+                <ul class="flex flex-wrap justify-center md:justify-end space-x-4 md:space-x-8 text-lg font-medium">
+                    <li><a href="#news" class="hover:text-blue-300 transition duration-300 ease-in-out pb-1 border-b-2 border-transparent hover:border-blue-300">News</a></li>
+                    <li><a href="#photos" class="hover:text-blue-300 transition duration-300 ease-in-out pb-1 border-b-2 border-transparent hover:border-blue-300">Photos</a></li>
+                    <li><a href="#videos" class="hover:text-blue-300 transition duration-300 ease-in-out pb-1 border-b-2 border-transparent hover:border-blue-300">Videos</a></li>
+                    <li><a href="#events" class="hover:text-blue-300 transition duration-300 ease-in-out pb-1 border-b-2 border-transparent hover:border-blue-300">Events</a></li>
+                    <li><a href="#contact" class="hover:text-blue-300 transition duration-300 ease-in-out pb-1 border-b-2 border-transparent hover:border-blue-300">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto my-10 p-4 flex-grow">
+
+        <!-- News Section -->
+        <section id="news" class="mb-16 bg-white p-8 rounded-2xl shadow-xl">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center border-b-2 pb-4 border-blue-200">Latest Gayatri Society News & Updates</h2>
+            <div id="news-feed" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- News articles will be dynamically added here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Photo Gallery Section -->
+        <section id="photos" class="mb-16 bg-white p-8 rounded-2xl shadow-xl">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center border-b-2 pb-4 border-blue-200">Gayatri Society Photo Gallery</h2>
+            <div class="mb-8 p-6 bg-blue-50 rounded-xl border border-blue-200">
+                <h3 class="text-2xl font-semibold text-blue-800 mb-4">Adding Photos</h3>
+                <p class="text-gray-700 mb-4 leading-relaxed">
+                    To display high-resolution photos, it's best to upload them to a free image hosting service (like Imgur, Flickr, or Cloudinary's free tier) and then use their direct image links.
+                </p>
+                <p class="text-gray-700 mb-4 leading-relaxed">
+                    For direct uploads from this website, a **backend server** is required to handle file storage and security. The upload input below is a placeholder and is currently disabled.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <input type="file" id="photo-upload-input" class="block w-full text-base text-gray-600
+                        file:mr-4 file:py-3 file:px-6
+                        file:rounded-full file:border-0
+                        file:text-base file:font-semibold
+                        file:bg-blue-200 file:text-blue-800
+                        hover:file:bg-blue-300 transition duration-300 cursor-not-allowed" disabled>
+                    <button id="upload-button" class="bg-blue-700 text-white py-3 px-8 rounded-full hover:bg-blue-800 transition duration-300 shadow-md cursor-not-allowed" disabled>Upload</button>
+                </div>
+            </div>
+
+            <div id="photo-gallery" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Photos will be dynamically added here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Video Gallery Section -->
+        <section id="videos" class="mb-16 bg-white p-8 rounded-2xl shadow-xl">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center border-b-2 pb-4 border-blue-200">Gayatri Society Video Gallery</h2>
+            <div class="mb-8 p-6 bg-blue-50 rounded-xl border border-blue-200">
+                <h3 class="text-2xl font-semibold text-blue-800 mb-4">Adding Videos</h3>
+                <p class="text-gray-700 mb-4 leading-relaxed">
+                    For high-quality videos, it's highly recommended to upload them to video hosting platforms like **YouTube** or **Vimeo**. These platforms handle all the complex streaming and quality adjustments. You can then easily embed them here using their provided embed codes.
+                </p>
+                <p class="text-gray-700 mb-4 leading-relaxed">
+                    **Note:** Direct video uploads from this website are not supported without a backend server. The input below is a placeholder.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <input type="file" id="video-upload-input" class="block w-full text-base text-gray-600
+                        file:mr-4 file:py-3 file:px-6
+                        file:rounded-full file:border-0
+                        file:text-base file:font-semibold
+                        file:bg-blue-200 file:text-blue-800
+                        hover:file:bg-blue-300 transition duration-300 cursor-not-allowed" disabled>
+                    <button id="upload-video-button" class="bg-blue-700 text-white py-3 px-8 rounded-full hover:bg-blue-800 transition duration-300 shadow-md cursor-not-allowed" disabled>Upload Video</button>
+                </div>
+            </div>
+            <div id="video-gallery" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Videos will be dynamically added here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Events Section (Placeholder) -->
+        <section id="events" class="mb-16 bg-white p-8 rounded-2xl shadow-xl">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center border-b-2 pb-4 border-blue-200">Upcoming Gayatri Society Events</h2>
+            <div class="text-gray-700 text-center py-8">
+                <p class="text-lg">No events scheduled yet. Check back soon for updates!</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="mb-16 bg-white p-8 rounded-2xl shadow-xl">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center border-b-2 pb-4 border-blue-200">Contact Gayatri Society</h2>
+            <div class="text-gray-700">
+                <p class="mb-6 text-lg leading-relaxed">For any queries, please contact the Gayatri Society management at: <a href="mailto:info@oursociety.com" class="text-blue-700 hover:underline font-semibold">info@oursociety.com</a></p>
+
+                <h3 class="text-2xl font-semibold text-gray-700 mb-4">Our Location</h3>
+                <p class="mb-6 text-lg leading-relaxed">Gayatri Society, Anklav-Umeta Road, near Sardar Patel Gate, Taluka Anklav, District Anand, Pincode 388510.</p>
+                <div class="media-container rounded-xl shadow-lg border border-gray-200">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3683.8407000000003!2d72.7788414!3d22.585799999999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e4e7a8a0d0d0d%3A0x8e8a8a8a8a8a8a8a!2sGayatri%20Society%2C%20Anklav-Umeta%20Road%2C%20near%20Sardar%20Patel%20Gate%2C%20Anklav%2C%20Gujarat%20388510!5e0!3m2!1sen!2sin!4v1678912345678!5m2!1sen!2sin"
+                        width="600"
+                        height="450"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-900 text-white p-8 mt-10 rounded-t-xl shadow-inner">
+        <div class="container mx-auto text-center text-base">
+            &copy; <span id="current-year"></span> Gayatri Society. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Array to hold news data
+        const newsData = [
+            {
+                title: "Annual General Meeting Scheduled",
+                date: "August 5, 2025",
+                content: "The Annual General Meeting (AGM) for Gayatri Society will be held on August 20th at 7 PM in the community hall. All residents are encouraged to attend. Agenda items include budget review, upcoming projects, and election of new committee members."
+            },
+            {
+                title: "New Security Measures Implemented",
+                date: "July 28, 2025",
+                content: "To enhance the safety of our residents, new CCTV cameras have been installed at all entry and exit points. Additionally, a new security patrol system will be active from August 1st. Please cooperate with the security personnel."
+            },
+            {
+                title: "Community Garden Initiative",
+                date: "July 20, 2025",
+                content: "We are excited to announce the launch of our new community garden project! Residents interested in participating are invited to a planning meeting on August 10th at 10 AM near the children's play area. Let's grow together!"
+            },
+            {
+                title: "Upcoming Maintenance Schedule",
+                date: "July 15, 2025",
+                content: "Please note the upcoming maintenance schedule for common areas. The swimming pool will be closed for cleaning from August 1st to August 3rd. Elevator maintenance will occur on August 7th. We appreciate your understanding."
+            }
+        ];
+
+        // Get the news feed container element
+        const newsFeed = document.getElementById('news-feed');
+
+        // Function to create a news card
+        function createNewsCard(newsItem) {
+            const card = document.createElement('div');
+            card.className = 'bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1 border border-gray-200';
+
+            card.innerHTML = `
+                <h3 class="text-2xl font-semibold text-blue-700 mb-2">${newsItem.title}</h3>
+                <p class="text-sm text-gray-500 mb-4">${newsItem.date}</p>
+                <p class="text-gray-700 leading-relaxed">${newsItem.content}</p>
+            `;
+            return card;
+        }
+
+        // Loop through news data and add to the feed
+        newsData.forEach(item => {
+            const newsCard = createNewsCard(item);
+            newsFeed.appendChild(newsCard);
+        });
+
+        // Array to hold photo data (using placeholder images for now)
+        const photoData = [
+            {
+                src: "https://images.unsplash.com/photo-1518779578614-b659c258385e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                alt: "Society Event 1 - Community Picnic",
+                caption: "Residents enjoying a sunny community picnic."
+            },
+            {
+                src: "https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                alt: "Community Garden - Harvest Day",
+                caption: "Our first harvest from the thriving community garden."
+            },
+            {
+                src: "https://images.unsplash.com/photo-1590283603335-e1293375836c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                alt: "Kids Play Area - New Swings",
+                caption: "Children excited about the newly installed swings."
+            },
+            {
+                src: "https://images.unsplash.com/photo-1581456492316-d35d5641776d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                alt: "Society Building - Evening View",
+                caption: "A beautiful evening view of our residential complex."
+            }
+        ];
+
+        // Get the photo gallery container element
+        const photoGallery = document.getElementById('photo-gallery');
+
+        // Function to create a photo card
+        function createPhotoCard(photoItem) {
+            const card = document.createElement('div');
+            card.className = 'bg-gray-50 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1 border border-gray-200';
+
+            card.innerHTML = `
+                <img src="${photoItem.src}" alt="${photoItem.alt}" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <p class="text-gray-700 text-sm">${photoItem.caption}</p>
+                </div>
+            `;
+            return card;
+        }
+
+        // Loop through photo data and add to the gallery
+        photoData.forEach(item => {
+            const newsCard = createPhotoCard(item);
+            photoGallery.appendChild(newsCard);
+        });
+
+        // Array to hold video data (using YouTube embed URLs)
+        const videoData = [
+            {
+                embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ?si=example", // REPLACE WITH YOUR ACTUAL YOUTUBE EMBED URL
+                title: "Gayatri Society Annual Day Highlights",
+                caption: "Relive the best moments from our recent Annual Day celebration!"
+            },
+            {
+                embedUrl: "https://www.youtube.com/embed/M7lc1UVf-VE?si=example", // REPLACE WITH YOUR ACTUAL YOUTUBE EMBED URL
+                title: "Gayatri Society Community Garden Project Update",
+                caption: "See the progress of our beautiful community garden."
+            },
+            {
+                embedUrl: "https://www.youtube.com/embed/o0k18_1X7wY?si=example", // REPLACE WITH YOUR ACTUAL YOUTUBE EMBED URL
+                title: "Gayatri Society Security Measures Explained",
+                caption: "A quick guide to our new security systems."
+            }
+        ];
+
+        // Get the video gallery container element
+        const videoGallery = document.getElementById('video-gallery');
+
+        // Function to create a video card
+        function createVideoCard(videoItem) {
+            const card = document.createElement('div');
+            card.className = 'bg-gray-50 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1 border border-gray-200';
+
+            card.innerHTML = `
+                <div class="media-container">
+                    <iframe src="${videoItem.embedUrl}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-2">${videoItem.title}</h3>
+                    <p class="text-gray-700 text-sm">${videoItem.caption}</p>
+                </div>
+            `;
+            return card;
+        }
+
+        // Loop through video data and add to the gallery
+        videoData.forEach(item => {
+            const videoCard = createVideoCard(item);
+            videoGallery.appendChild(videoCard);
+        });
+    </script>
+</body>
+</html>
